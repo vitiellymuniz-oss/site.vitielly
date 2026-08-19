@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog</title>
+    <style>
+header{
+    background-color:#183C63 ;
+color: #FFFFFF;
+text-align:center
+max-width:1400px;
+margin:0 auto;
+}
+main{
+    background-color: #FFFFFF;
+    color: #183C63;
+}
+    </style>
+</head>
+<body>
+    <header>
+<h1>My knowledge of romance</h1>
+<p>Aqui vai alguns filmes de romance para deixar tudo mais leve.</p>
+    </header>
+    <main>
+    <h2>Meu primeiro posy</h2>
+    <p>Por: Vitielly Muniz</p>
+    <p>Boas vindas á todos! Aqui vai alguns filmes de romance para deixar sua vida mais doce.</p>
+    </main>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#filmes">Filmes</a>
+      <a href="#favoritos">Favoritos</a>
+    </nav>
+
+    <div class="search">
+      <input type="text" id="searchInput" placeholder="Buscar filme...">
+      <button onclick="buscarFilmes()">🔍</button>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="tag">💕 FILMES PARA SE APAIXONAR</p>
+        <h1>Histórias que<br><span>fazem o coração bater</span></h1>
+
+        <p>
+          Descubra romances inesquecíveis, histórias emocionantes
+          e filmes perfeitos para assistir a dois.
+        </p>
+
+        <button class="main-button" onclick="rolarFilmes()">
+          Explorar filmes
+        </button>
+      </div>
+    </section>
+
+    <section id="filmes" class="catalogo">
+      <div class="titulo">
+        <div>
+          <p>CATÁLOGO</p>
+          <h2>Filmes românticos</h2>
+        </div>
+
+        <select id="categoria" onchange="filtrarCategoria()">
+          <option value="todos">Todos</option>
+          <option value="classico">Clássicos</option>
+          <option value="drama">Drama</option>
+          <option value="comedia">Comédia</option>
+        </select>
+      </div>
+
+      <div class="filmes" id="listaFilmes"></div>
+    </section>
+
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <button class="fechar" onclick="fecharModal()">×</button>
+
+      <img id="modalImagem" src="" alt="">
+
+      <div class="modal-info">
+        <span id="modalCategoria"></span>
+        <h2 id="modalTitulo"></h2>
+        <p id="modalDescricao"></p>
+
+        <div class="info">
+          <span id="modalAno"></span>
+          <span id="modalNota"></span>
+          <span id="modalDuracao"></span>
+        </div>
+
+        <button class="main-button">▶ Assistir trailer</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="logo">Romance<span>Flix</span> 💕</div>
+    <p>Feito para quem acredita no amor.</p>
+    <p>© 2026 RomanceFlix</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmorFlix — Filmes de Romance</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #08080d;
+            --bg2: #11111a;
+            --card: #171721;
+            --pink: #ff3d81;
+            --pink-dark: #c92862;
+            --white: #fff;
+            --gray: #a7a7b3;
+            --border: rgba(255,255,255,.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--white);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(8,8,13,.88);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav {
+            max-width: 1250px;
+            margin: auto;
+            height: 75px;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--pink);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: var(--pink);
+        }
+
+        .search {
+            width: 250px;
+            position: relative;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 11px 40px 11px 15px;
+            border: 1px solid var(--border);
+            background: #15151e;
+            border-radius: 25px;
+            color: white;
+            outline: none;
+        }
+
+        .search button {
+            position: absolute;
+            right: 8px;
+            top: 6px;
+            border: 0;
+            background: transparent;
+            color: #aaa;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 680px;
+            padding: 170px 25px 80px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, #08080d 0%, rgba(8,8,13,.86) 42%, rgba(8,8,13,.15) 100%),
+                url("https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=2000&q=85")
+                center/cover;
+        }
+
+        .hero-content {
+            max-width: 1250px;
+            width: 100%;
+            margin: auto;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 7px 14px;
+            background: rgba(255,61,129,.15);
+            color: #ff75a4;
+            border: 1px solid rgba(255,61,129,.25);
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 7vw, 82px);
+            max-width: 700px;
+            line-height: .95;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--pink);
+        }
+
+        .hero p {
+            max-width: 560px;
+            color: #d0d0d7;
+            line-height: 1.7;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: 0;
+            padding: 14px 23px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            background: var(--pink);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--pink-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,.1);
+            color: white;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,.17);
+        }
+
+        /* CONTENT */
+        main {
+            max-width: 1250px;
+            margin: auto;
+            padding: 70px 25px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+        }
+
+        .section-title span {
+            color: var(--pink);
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .filter {
+            flex-shrink: 0;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: #ccc;
+            padding: 9px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .filter:hover,
+        .filter.active {
+            background: var(--pink);
+            color: white;
+            border-color: var(--pink);
+        }
+
+        /* MOVIE GRID */
+        .movies {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        .movie {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: .35s;
+            position: relative;
+        }
+
+        .movie:hover {
+            transform: translateY(-7px);
+            border-color: rgba(255,61,129,.4);
+            box-shadow: 0 15px 40px rgba(0,0,0,.35);
+        }
+
+        .poster {
+            width: 100%;
+            aspect-ratio: 2/3;
+            object-fit: cover;
+            display: block;
+        }
+
+        .movie-info {
+            padding: 14px;
+        }
+
+        .movie-info h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .meta {
+            color: var(--gray);
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .rating {
+            color: #ffc107;
+        }
+
+        .heart {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 35px;
+            height: 35px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(0,0,0,.7);
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .heart.active {
+            color: var(--pink);
+        }
+
+        /* FEATURED */
+        .featured {
+            margin-top: 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: linear-gradient(120deg, #1c1019, #11111a);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .featured-image {
+            min-height: 400px;
+            background:
+                linear-gradient(90deg, transparent, #1c1019),
+                url("https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80")
+                center/cover;
+        }
+
+        .featured-content {
+            padding: 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-content small {
+            color: var(--pink);
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .featured-content h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .featured-content p {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 50px;
+            padding: 50px 25px;
+            background: #050508;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            max-width: 1250px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        footer p,
+        footer a {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        footer a {
+            display: block;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--pink);
+        }
+
+        .copyright {
+            max-width: 1250px;
+            margin: 40px auto 0;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.8);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 2000;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            width: min(850px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #15151e;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            position: relative;
+        }
+
+        .modal-cover {
+            height: 330px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .modal-cover::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, #15151e);
+        }
+
+        .close {
+            position: absolute;
+            right: 18px;
+            top: 18px;
+            width: 38px;
+            height: 38px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(0,0,0,.7);
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 3;
+        }
+
+        .modal-content {
+            padding: 0 35px 35px;
+            margin-top: -50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .modal-content h2 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .modal-content p {
+            color: #bbb;
+            line-height: 1.7;
+            margin: 18px 0;
+        }
+
+        .modal-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .modal-tag {
+            padding: 6px 10px;
+            background: #24242e;
+            border-radius: 5px;
+            color: #ccc;
+            font-size: 12px;
+        }
+
+        /* EMPTY */
+        .empty {
+            display: none;
+            text-align: center;
+            color: var(--gray);
+            padding: 60px 10px;
+            grid-column: 1/-1;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1000px) {
+            .movies {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            nav {
+                display: none;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .search {
+                width: 160px;
+            }
+
+            .hero {
+                min-height: 600px;
+                padding-top: 140px;
+            }
+
+            .movies {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .featured {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-image {
+                min-height: 280px;
+            }
+
+            .featured-content {
+                padding: 30px;
+            }
+
+            .featured-content h2 {
+                font-size: 30px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav {
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .search {
+                width: 130px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            main {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+        <div class="logo">Amor<span>Flix</span> ♥</div>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#filmes">Filmes</a>
+            <a href="#destaque">Destaque</a>
+            <a href="#sobre">Sobre</a>
+        </nav>
+
+        <div class="search">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Buscar filme..."
+            >
+            <button>⌕</button>
+        </div>
+    </div>
+</header>
+
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <span class="tag">♡ ESPECIAL ROMANCE</span>
+
+        <h1>
+            Histórias que
+            <span>fazem amar.</span>
+        </h1>
+
+        <p>
+            Descubra grandes histórias de amor, encontros inesquecíveis,
+            paixões impossíveis e filmes que fazem o coração bater mais forte.
+        </p>
+
+        <div class="buttons">
+            <button class="btn btn-primary" onclick="scrollToMovies()">
+                ▶ Explorar filmes
+            </button>
+
+            <button class="btn btn-secondary" onclick="showFavorites()">
+                ♥ Meus favoritos
+            </button>
+        </div>
+    </div>
+</section>
+
+<main>
+
+    <section id="filmes">
+
+        <div class="section-title">
+            <h2>Filmes de <span>Romance</span></h2>
+            <small id="resultCount"></small>
+        </div>
+
+        <div class="filters">
+            <button class="filter active" data-filter="Todos">Todos</button>
+            <button class="filter" data-filter="Romance">Romance</button>
+            <button class="filter" data-filter="Drama">Drama</button>
+            <button class="filter" data-filter="Comédia">Comédia</button>
+            <button class="filter" data-filter="Clássico">Clássicos</button>
+            <button class="filter" data-filter="Adolescente">Adolescente</button>
+        </div>
+
+        <div class="movies" id="movies"></div>
+
+        <div class="empty" id="empty">
+            <h3>Nenhum filme encontrado 💔</h3>
+            <p>Tente pesquisar outro título.</p>
+        </div>
+
+    </section>
+
+    <section class="featured" id="destaque">
+
+        <div class="featured-image"></div>
+
+        <div class="featured-content">
+            <small>FILME DA SEMANA</small>
+
+            <h2>Uma história para lembrar</h2>
+
+            <p>
+                Alguns filmes passam diante dos nossos olhos.
+                Outros permanecem no coração. Descubra histórias
+                capazes de transformar uma simples noite em uma
+                lembrança inesquecível.
+            </p>
+
+            <button class="btn btn-primary" onclick="openMovie(0)">
+                Ver filme
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer id="sobre">
+
+    <div class="footer-content">
+
+        <div>
+            <h3>Amor<span style="color:#ff3d81">Flix</span> ♥</h3>
+
+            <p>
+                Um espaço dedicado aos apaixonados por histórias
+                românticas e filmes que celebram o amor.
+            </p>
+        </div>
+
+        <div>
+            <h3>Navegação</h3>
+            <a href="#inicio">Início</a>
+            <a href="#filmes">Filmes</a>
+            <a href="#destaque">Destaques</a>
+        </div>
+
+        <div>
+            <h3>Gêneros</h3>
+            <a href="#">Romance</a>
+            <a href="#">Drama</a>
+            <a href="#">Comédia Romântica</a>
+        </div>
+
+        <div>
+            <h3>AmorFlix</h3>
+            <a href="#">Sobre nós</a>
+            <a href="#">Contato</a>
+            <a href="#">Privacidade</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 AmorFlix — Feito para quem acredita no amor.
+    </div>
+
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="closeModal()">×</button>
+
+        <div class="modal-cover" id="modalCover"></div>
+
+        <div class="modal-content">
+
+            <h2 id="modalTitle"></h2>
+
+            <div class="meta">
+                <span id="modalYear"></span>
+                <span class="rating" id="modalRating"></span>
+            </div>
+
+            <p id="modalDescription"></p>
+
+            <div class="modal-tags" id="modalTags"></div>
+
+            <br>
+
+            <button class="btn btn-primary" onclick="addCurrentFavorite()">
+                ♥ Adicionar aos favoritos
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const movies = [
+    {
+        title: "Diário de uma Paixão",
+        year: 2004,
+        rating: 8.0,
+        genre: ["Romance", "Drama", "Clássico"],
+        image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80",
+        description: "Uma história de amor que atravessa décadas e mostra que alguns sentimentos permanecem mesmo quando o tempo tenta separá-los."
+    },
+    {
+        title: "Amor à Segunda Vista",
+        year: 2002,
+        rating: 7.2,
+        genre: ["Romance", "Comédia"],
+        image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80",
+        description: "Uma divertida história sobre duas pessoas que descobrem que o amor pode estar muito mais perto do que imaginavam."
+    },
+    {
+        title: "Antes do Amanhecer",
+        year: 1995,
+        rating: 8.1,
+        genre: ["Romance", "Drama", "Clássico"],
+        image: "https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?auto=format&fit=crop&w=700&q=80",
+        description: "Dois desconhecidos se encontram durante uma viagem e decidem passar uma noite juntos conversando sobre a vida, sonhos e amor."
+    },
+    {
+        title: "A Culpa é das Estrelas",
+        year: 2014,
+        rating: 7.7,
+        genre: ["Romance", "Drama", "Adolescente"],
+        image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80",
+        description: "Hazel e Augustus encontram um no outro uma razão para viver intensamente cada momento."
+    },
+    {
+        title: "Como Eu Era Antes de Você",
+        year: 2016,
+        rating: 7.4,
+        genre: ["Romance", "Drama"],
+        image: "https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=700&q=80",
+        description: "Um encontro inesperado transforma completamente a vida de duas pessoas com personalidades muito diferentes."
+    },
+    {
+        title: "10 Coisas que Eu Odeio em Você",
+        year: 1999,
+        rating: 7.3,
+        genre: ["Romance", "Comédia", "Adolescente", "Clássico"],
+        image: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=700&q=80",
+        description: "Uma clássica comédia romântica adolescente sobre sentimentos, descobertas e o inesperado caminho até o amor."
+    },
+    {
+        title: "La La Land",
+        year: 2016,
+        rating: 8.0,
+        genre: ["Romance", "Drama"],
+        image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=700&q=80",
+        description: "Uma aspirante a atriz e um músico de jazz se apaixonam enquanto tentam realizar seus sonhos em Los Angeles."
+    },
+    {
+        title: "Orgulho e Preconceito",
+        year: 2005,
+        rating: 8.0,
+        genre: ["Romance", "Drama", "Clássico"],
+        image: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=700&q=80",
+        description: "Elizabeth Bennet e Mr. Darcy precisam superar orgulho, preconceitos e diferenças sociais para descobrir seus verdadeiros sentimentos."
+    },
+    {
+        title: "Simplesmente Acontece",
+        year: 2014,
+        rating: 7.4,
+        genre: ["Romance", "Comédia"],
+        image: "https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=700&q=80",
+        description: "Dois melhores amigos percebem que talvez a pessoa certa tenha estado ao lado deles durante toda a vida."
+    },
+    {
+        title: "Continência ao Amor",
+        year: 2022,
+        rating: 6.7,
+        genre: ["Romance", "Drama"],
+        image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80",
+        description: "Um casamento de conveniência começa como um acordo, mas sentimentos reais acabam surgindo entre os protagonistas."
+    }
+];
+
+let currentFilter = "Todos";
+let searchTerm = "";
+let currentMovie = null;
+
+let favorites = JSON.parse(
+    localStorage.getItem("amorflix-favorites") || "[]"
+);
+
+function renderMovies() {
+
+    const container = document.getElementById("movies");
+
+    container.innerHTML = "";
+
+    const filtered = movies.filter(movie => {
+
+        const matchesSearch =
+            movie.title
+                .toLowerCase()
+                .includes(searchTerm.toLowerCase());
+
+        const matchesFilter =
+            currentFilter === "Todos" ||
+            movie.genre.includes(currentFilter);
+
+        return matchesSearch && matchesFilter;
+    });
+
+    document.getElementById("resultCount").textContent =
+        `${filtered.length} filmes`;
+
+    document.getElementById("empty").style.display =
+        filtered.length ? "none" : "block";
+
+    filtered.forEach(movie => {
+
+        const originalIndex = movies.indexOf(movie);
+
+        const isFavorite =
+            favorites.includes(originalIndex);
+
+        const card = document.createElement("article");
+
+        card.className = "movie";
+
+        card.innerHTML = `
+            <button
+                class="heart ${isFavorite ? "active" : ""}"
+                onclick="toggleFavorite(event, ${originalIndex})"
+                title="Favoritar"
+            >
+                ${isFavorite ? "♥" : "♡"}
+            </button>
+
+            <img
+                class="poster"
+                src="${movie.image}"
+                alt="${movie.title}"
+                loading="lazy"
+            >
+
+            <div class="movie-info">
+
+                <h3>${movie.title}</h3>
+
+                <div class="meta">
+                    <span>${movie.year}</span>
+
+                    <span class="rating">
+                        ★ ${movie.rating}
+                    </span>
+                </div>
+
+            </div>
+        `;
+
+        card.addEventListener("click", function(e) {
+
+            if (e.target.classList.contains("heart")) {
+                return;
+            }
+
+            openMovie(originalIndex);
+        });
+
+        container.appendChild(card);
+    });
+}
+
+function toggleFavorite(event, index) {
+
+    event.stopPropagation();
+
+    if (favorites.includes(index)) {
+
+        favorites = favorites.filter(
+            item => item !== index
+        );
+
+    } else {
+
+        favorites.push(index);
+
+    }
+
+    localStorage.setItem(
+        "amorflix-favorites",
+        JSON.stringify(favorites)
+    );
+
+    renderMovies();
+}
+
+function showFavorites() {
+
+    searchTerm = "";
+
+    document.getElementById("searchInput").value = "";
+
+    const favoriteMovies = movies.filter(
+        (_, index) => favorites.includes(index)
+    );
+
+    if (favoriteMovies.length === 0) {
+
+        alert(
+            "Você ainda não possui filmes favoritos. ❤️"
+        );
+
+        return;
+    }
+
+    currentFilter = "Todos";
+
+    const container = document.getElementById("movies");
+
+    container.innerHTML = "";
+
+    favoriteMovies.forEach(movie => {
+
+        const index = movies.indexOf(movie);
+
+        const card = document.createElement("article");
+
+        card.className = "movie";
+
+        card.innerHTML = `
+            <button
+                class="heart active"
+                onclick="toggleFavorite(event, ${index})"
+            >
+                ♥
+            </button>
+
+            <img
+                class="poster"
+                src="${movie.image}"
+                alt="${movie.title}"
+            >
+
+            <div class="movie-info">
+                <h3>${movie.title}</h3>
+
+                <div class="meta">
+                    <span>${movie.year}</span>
+
+                    <span class="rating">
+                        ★ ${movie.rating}
+                    </span>
+                </div>
+            </div>
+        `;
+
+        card.addEventListener("click", function(e) {
+
+            if (e.target.classList.contains("heart")) {
+                return;
+            }
+
+            openMovie(index);
+        });
+
+        container.appendChild(card);
+    });
+
+    document.getElementById("resultCount").textContent =
+        `${favoriteMovies.length} favoritos`;
+
+    document
+        .getElementById("filmes")
+        .scrollIntoView({ behavior: "smooth" });
+}
+
+function openMovie(index) {
+
+    const movie = movies[index];
+
+    currentMovie = index;
+
+    document.getElementById("modalTitle").textContent =
+        movie.title;
+
+    document.getElementById("modalYear").textContent =
+        movie.year;
+
+    document.getElementById("modalRating").textContent =
+        `★ ${movie.rating}`;
+
+    document.getElementById("modalDescription").textContent =
+        movie.description;
+
+    document.getElementById("modalCover").style.backgroundImage =
+        `url("${movie.image}")`;
+
+    const tags = document.getElementById("modalTags");
+
+    tags.innerHTML = "";
+
+    movie.genre.forEach(genre => {
+
+        const tag = document.createElement("span");
+
+        tag.className = "modal-tag";
+
+        tag.textContent = genre;
+
+        tags.appendChild(tag);
+    });
+
+    document
+        .getElementById("modal")
+        .classList.add("show");
+
+    document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+
+    document
+        .getElementById("modal")
+        .classList.remove("show");
+
+    document.body.style.overflow = "";
+}
+
+function addCurrentFavorite() {
+
+    if (currentMovie === null) return;
+
+    if (!favorites.includes(currentMovie)) {
+
+        favorites.push(currentMovie);
+
+        localStorage.setItem(
+            "amorflix-favorites",
+            JSON.stringify(favorites)
+        );
+
+        renderMovies();
+
+        alert("Filme adicionado aos favoritos! ❤️");
+
+    } else {
+
+        alert("Esse filme já está nos seus favoritos. ❤️");
+
+    }
+}
+
+function scrollToMovies() {
+
+    document
+        .getElementById("filmes")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+}
+
+/* BUSCA */
+
+document
+    .getElementById("searchInput")
+    .addEventListener("input", function(e) {
+
+        searchTerm = e.target.value;
+
+        renderMovies();
+    });
+
+/* FILTROS */
+
+document.querySelectorAll(".filter").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        document
+            .querySelectorAll(".filter")
+            .forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+        this.classList.add("active");
+
+        currentFilter =
+            this.dataset.filter;
+
+        renderMovies();
+    });
+
+});
+
+/* FECHAR MODAL */
+
+document
+    .getElementById("modal")
+    .addEventListener("click", function(e) {
+
+        if (e.target === this) {
+            closeModal();
+        }
+
+    });
+
+document.addEventListener("keydown", function(e) {
+
+    if (e.key === "Escape") {
+        closeModal();
+    }
+
+});
+
+/* INICIALIZAÇÃO */
+
+renderMovies();
+
+</script>
+
+</body>
+</html>
